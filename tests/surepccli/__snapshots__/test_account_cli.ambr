@@ -40,7 +40,7 @@
        Account commands
       
       ╭─ Options ────────────────────────────────────────────────────────────────────╮
-      │ --help          Show this message and exit.                                  │
+      │ --help        <bool>  Show this message and exit.                            │
       ╰──────────────────────────────────────────────────────────────────────────────╯
       ╭─ Commands ───────────────────────────────────────────────────────────────────╮
       │ login   Login with email and password.                                       │
@@ -66,10 +66,10 @@
       │ *    email      <str>  [required]                                            │
       ╰──────────────────────────────────────────────────────────────────────────────╯
       ╭─ Options ────────────────────────────────────────────────────────────────────╮
-      │ --password        <str>  Account password (prompted, hidden).                │
-      │ --no-store               Do not store session in environment.                │
-      │                          [default: True]                                     │
-      │ --help                   Show this message and exit.                         │
+      │ --password        <str>   Account password (prompted, hidden).               │
+      │ --no-store        <bool>  Do not store session in environment.               │
+      │                           [default: True]                                    │
+      │ --help            <bool>  Show this message and exit.                        │
       ╰──────────────────────────────────────────────────────────────────────────────╯
   
     ''',
@@ -86,7 +86,7 @@
        Show account info.
       
       ╭─ Options ────────────────────────────────────────────────────────────────────╮
-      │ --help          Show this message and exit.                                  │
+      │ --help        <bool>  Show this message and exit.                            │
       ╰──────────────────────────────────────────────────────────────────────────────╯
   
     ''',
@@ -103,7 +103,7 @@
        Show account token.
       
       ╭─ Options ────────────────────────────────────────────────────────────────────╮
-      │ --help          Show this message and exit.                                  │
+      │ --help        <bool>  Show this message and exit.                            │
       ╰──────────────────────────────────────────────────────────────────────────────╯
   
     ''',
@@ -120,7 +120,7 @@
        Logout and clear session.
       
       ╭─ Options ────────────────────────────────────────────────────────────────────╮
-      │ --help          Show this message and exit.                                  │
+      │ --help        <bool>  Show this message and exit.                            │
       ╰──────────────────────────────────────────────────────────────────────────────╯
   
     ''',

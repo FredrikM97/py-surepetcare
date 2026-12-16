@@ -2,7 +2,7 @@ from typing import Annotated, cast
 
 import typer
 
-from surepccli.devices.helper import CurfewParamType, EnumChoice
+from surepccli.devices.helper import CurfewParamType
 from surepccli.helpers import (
     device_id_option,
     fetch_device,
@@ -25,7 +25,8 @@ async def curfew(
     state: Annotated[
         list[Curfew] | None,
         state_option(
-            "Set new curfew times (omit to show current).", click_type=CurfewParamType()
+            "Set new curfew times (omit to show current).",
+            parser=lambda value: CurfewParamType().convert(value, None, None),
         ),
     ] = None,
     device_id: str = device_id_option(),
@@ -54,7 +55,6 @@ async def locking(
         FlapLocking | None,
         state_option(
             "Set new locking mode (omit to show current).",
-            click_type=EnumChoice(FlapLocking),
         ),
     ] = None,
     device_id: str = device_id_option(),
