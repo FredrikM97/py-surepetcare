@@ -2,7 +2,6 @@ from typing import Annotated, cast
 
 import typer
 
-from surepccli.devices.helper import EnumChoice
 from surepccli.helpers import (
     device_id_option,
     fetch_device,
@@ -18,6 +17,14 @@ from surepcio.enums import BowlTypeOptions, CloseDelay, FeederTrainingMode, Tare
 feederconnect = AsyncTyper(
     name="feederconnect", help="Feeder device commands", login_required=True
 )
+
+
+def parse_bowl_type(value: str) -> BowlTypeOptions:
+    try:
+        return BowlTypeOptions[value]
+    except KeyError:
+        choices: str = "|".join(option.name for option in BowlTypeOptions)
+        raise typer.BadParameter(f"Choose from: {choices}")
 
 
 @feederconnect.command(login_required=True)
@@ -53,7 +60,6 @@ async def lid_delay(
         CloseDelay | None,
         state_option(
             "Set new lid close delay (omit to show current).",
-            click_type=EnumChoice(CloseDelay),
         ),
     ] = None,
     device_id: str = device_id_option(),
@@ -78,7 +84,6 @@ async def training_mode(
         FeederTrainingMode | None,
         state_option(
             "Set new training mode (omit to show current).",
-            click_type=EnumChoice(FeederTrainingMode),
         ),
     ] = None,
     device_id: str = device_id_option(),
@@ -103,9 +108,7 @@ async def training_mode(
 async def tare(
     state: Annotated[
         Tare | None,
-        state_option(
-            "Set tare settings (omit to show current).", click_type=EnumChoice(Tare)
-        ),
+        state_option(),
     ] = None,
     device_id: str = device_id_option(),
     household_id: str = household_option(),
@@ -131,7 +134,8 @@ async def bowl_type(
         BowlTypeOptions | None,
         state_option(
             "Set bowl type/settings (omit to show current).",
-            click_type=EnumChoice(BowlTypeOptions),
+            parser=parse_bowl_type,
+            metavar=f"[{'|'.join(option.name for option in BowlTypeOptions)}]",
         ),
     ] = None,
     device_id: str = device_id_option(),

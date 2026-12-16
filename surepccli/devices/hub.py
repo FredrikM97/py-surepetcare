@@ -2,7 +2,6 @@ from typing import Annotated, cast
 
 import typer
 
-from surepccli.devices.helper import EnumChoice
 from surepccli.helpers import (
     device_id_option,
     fetch_device,
@@ -21,9 +20,7 @@ hub = AsyncTyper(name="hub", help="PetDoor device commands", login_required=True
 async def led_mode(
     state: Annotated[
         HubLedMode | None,
-        state_option(
-            "Set LED mode (omit to show current).", click_type=EnumChoice(HubLedMode)
-        ),
+        state_option(),
     ] = None,
     device_id: str = device_id_option(),
     household_id: str = household_option(),
@@ -48,7 +45,6 @@ async def pairing_mode(
         HubPairMode | None,
         state_option(
             "Set pairing mode (omit to show current).",
-            click_type=EnumChoice(HubPairMode),
         ),
     ] = None,
     device_id: str = device_id_option(),

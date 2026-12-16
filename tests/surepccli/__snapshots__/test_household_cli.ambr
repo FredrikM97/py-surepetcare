@@ -25,7 +25,7 @@
        Household commands
       
       ╭─ Options ────────────────────────────────────────────────────────────────────╮
-      │ --help          Show this message and exit.                                  │
+      │ --help        <bool>  Show this message and exit.                            │
       ╰──────────────────────────────────────────────────────────────────────────────╯
       ╭─ Commands ───────────────────────────────────────────────────────────────────╮
       │ list      List households                                                    │
@@ -47,7 +47,7 @@
        List households
       
       ╭─ Options ────────────────────────────────────────────────────────────────────╮
-      │ --help          Show this message and exit.                                  │
+      │ --help        <bool>  Show this message and exit.                            │
       ╰──────────────────────────────────────────────────────────────────────────────╯
   
     ''',
@@ -64,7 +64,7 @@
        Connect to a household
       
       ╭─ Options ────────────────────────────────────────────────────────────────────╮
-      │ --help          Show this message and exit.                                  │
+      │ --help        <bool>  Show this message and exit.                            │
       ╰──────────────────────────────────────────────────────────────────────────────╯
   
     ''',
@@ -81,9 +81,9 @@
        List timeline events with optional pagination.
       
       ╭─ Options ────────────────────────────────────────────────────────────────────╮
-      │ --since-id         <int>  Return events with ID greater than this.           │
-      │ --before-id        <int>  Return events with ID less than this.              │
-      │ --help                    Show this message and exit.                        │
+      │ --since-id         <int>   Return events with ID greater than this.          │
+      │ --before-id        <int>   Return events with ID less than this.             │
+      │ --help             <bool>  Show this message and exit.                       │
       ╰──────────────────────────────────────────────────────────────────────────────╯
   
     ''',
