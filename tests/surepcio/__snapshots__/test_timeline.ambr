@@ -771,7 +771,7 @@
       'curfew': list([
       ]),
       'locked': False,
-      'mode': <FlapLocking.UNLOCKED: 0>,
+      'mode': None,
     }),
     'household_id': 7777,
     'id': 42,
@@ -1571,6 +1571,116 @@
     ]),
   })
 # ---
+# name: test_timeline_snapshot[internal_model-device_names0].5
+  dict({
+    'created_at': datetime.datetime(2026, 12, 17, 20, 30, 3, tzinfo=TzInfo(0)),
+    'data': dict({
+      'lock': '21:30',
+      'locked': True,
+      'mode': dict({
+        'curfew_action': True,
+        'entry_down': False,
+        'exit_down': False,
+        'hub_reset': False,
+      }),
+      'time': '21:00',
+      'unlock': '07:30',
+    }),
+    'devices': list([
+      dict({
+        'household_id': 7777,
+        'id': 727608,
+        'name': '***',
+        'product_id': <ProductId.PET_DOOR: 3>,
+        'tag_id': None,
+      }),
+      dict({
+        'household_id': 7777,
+        'id': 100,
+        'name': '***',
+        'product_id': <ProductId.HUB: 1>,
+        'tag_id': None,
+      }),
+    ]),
+    'event_type': <TimelineEventType.CURFEW_LOCK_STATUS: 20>,
+    'households': list([
+      dict({
+        'household_id': 7777,
+        'id': 7777,
+        'name': '***',
+        'product_id': <ProductId.PET: 0>,
+        'tag_id': None,
+      }),
+    ]),
+    'id': 100006,
+    'movements': list([
+    ]),
+    'pets': list([
+    ]),
+    'tags': list([
+    ]),
+    'updated_at': datetime.datetime(2026, 12, 17, 20, 30, 3, tzinfo=TzInfo(0)),
+    'users': list([
+    ]),
+    'weights': list([
+    ]),
+  })
+# ---
+# name: test_timeline_snapshot[internal_model-device_names0].6
+  dict({
+    'created_at': datetime.datetime(2026, 12, 18, 6, 30, 2, tzinfo=TzInfo(0)),
+    'data': dict({
+      'lock': '21:30',
+      'locked': False,
+      'mode': dict({
+        'curfew_action': False,
+        'entry_down': False,
+        'exit_down': True,
+        'hub_reset': False,
+      }),
+      'time': '07:28',
+      'unlock': '07:30',
+    }),
+    'devices': list([
+      dict({
+        'household_id': 7777,
+        'id': 727608,
+        'name': '***',
+        'product_id': <ProductId.PET_DOOR: 3>,
+        'tag_id': None,
+      }),
+      dict({
+        'household_id': 7777,
+        'id': 100,
+        'name': '***',
+        'product_id': <ProductId.HUB: 1>,
+        'tag_id': None,
+      }),
+    ]),
+    'event_type': <TimelineEventType.CURFEW_LOCK_STATUS: 20>,
+    'households': list([
+      dict({
+        'household_id': 7777,
+        'id': 7777,
+        'name': '***',
+        'product_id': <ProductId.PET: 0>,
+        'tag_id': None,
+      }),
+    ]),
+    'id': 100007,
+    'movements': list([
+    ]),
+    'pets': list([
+    ]),
+    'tags': list([
+    ]),
+    'updated_at': datetime.datetime(2026, 12, 18, 6, 30, 2, tzinfo=TzInfo(0)),
+    'users': list([
+    ]),
+    'weights': list([
+    ]),
+  })
+# ---
 # name: test_timeline_snapshot[published_payload-device_names0]
   dict({
     'created_at': datetime.datetime(2025, 11, 12, 13, 16, 35, tzinfo=TzInfo(0)),
@@ -1905,6 +2015,92 @@
         'updated_at': datetime.datetime(2026, 8, 20, 16, 8, 21, tzinfo=TzInfo(0)),
       }),
     ]),
+  })
+# ---
+# name: test_timeline_snapshot[published_payload-device_names0].5
+  dict({
+    'created_at': datetime.datetime(2026, 12, 17, 20, 30, 3, tzinfo=TzInfo(0)),
+    'data': dict({
+      'lock': '21:30',
+      'locked': True,
+      'mode': dict({
+        'curfew_action': True,
+        'entry_down': False,
+        'exit_down': False,
+        'hub_reset': False,
+      }),
+      'time': '21:00',
+      'unlock': '07:30',
+    }),
+    'devices': list([
+      dict({
+        'household_id': 7777,
+        'id': 727608,
+        'name': '***',
+        'product_id': <ProductId.PET_DOOR: 3>,
+      }),
+      dict({
+        'household_id': 7777,
+        'id': 100,
+        'name': '***',
+        'product_id': <ProductId.HUB: 1>,
+      }),
+    ]),
+    'household_id': 7777,
+    'households': list([
+      dict({
+        'household_id': 7777,
+        'id': 7777,
+        'name': '***',
+        'product_id': <ProductId.PET: 0>,
+      }),
+    ]),
+    'id': 100006,
+    'type': <TimelineEventType.CURFEW_LOCK_STATUS: 20>,
+    'updated_at': datetime.datetime(2026, 12, 17, 20, 30, 3, tzinfo=TzInfo(0)),
+  })
+# ---
+# name: test_timeline_snapshot[published_payload-device_names0].6
+  dict({
+    'created_at': datetime.datetime(2026, 12, 18, 6, 30, 2, tzinfo=TzInfo(0)),
+    'data': dict({
+      'lock': '21:30',
+      'locked': False,
+      'mode': dict({
+        'curfew_action': False,
+        'entry_down': False,
+        'exit_down': True,
+        'hub_reset': False,
+      }),
+      'time': '07:28',
+      'unlock': '07:30',
+    }),
+    'devices': list([
+      dict({
+        'household_id': 7777,
+        'id': 727608,
+        'name': '***',
+        'product_id': <ProductId.PET_DOOR: 3>,
+      }),
+      dict({
+        'household_id': 7777,
+        'id': 100,
+        'name': '***',
+        'product_id': <ProductId.HUB: 1>,
+      }),
+    ]),
+    'household_id': 7777,
+    'households': list([
+      dict({
+        'household_id': 7777,
+        'id': 7777,
+        'name': '***',
+        'product_id': <ProductId.PET: 0>,
+      }),
+    ]),
+    'id': 100007,
+    'type': <TimelineEventType.CURFEW_LOCK_STATUS: 20>,
+    'updated_at': datetime.datetime(2026, 12, 18, 6, 30, 2, tzinfo=TzInfo(0)),
   })
 # ---
 # name: test_typed_data_omits_unprovided_fields[20]

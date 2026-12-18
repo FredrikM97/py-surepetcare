@@ -20,6 +20,7 @@ from surepcio.enums import (
 from surepcio.security.exceptions import UnexpectedDataTypeError
 from surepcio.timeline import (
     CurfewLockData,
+    CurfewModeFlags,
     DoorLockingData,
     FeederData,
     MovementResource,
@@ -152,7 +153,7 @@ def test_payload_preserves_empty_collections_inside_data(
     event = TimelineEvent(
         id=42,
         type=TimelineEventType.CURFEW_LOCK_STATUS,
-        data={"curfew": [], "locked": False, "mode": 0},
+        data={"curfew": [], "locked": False, "mode": None},
     )
     object_snapshot(build_event_payload(7777, event), snapshot)
 
@@ -200,6 +201,36 @@ def test_locking_data_rejects_undefined_modes(field: str) -> None:
     with pytest.raises(ValidationError):
         TimelineEvent(
             id=42, type=TimelineEventType.DOOR_LOCKING_MODE, data={field: 999}
+        )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("device_names", [["timeline", "household"]])
+async def test_curfew_events_parse_flag_modes(
+    register_device_api_mocks, mock_devices
+) -> None:
+    """Issue #385: Pet Door curfew lock-status events report mode as flags."""
+    register_device_api_mocks(mock_devices)
+    async with SurePetcareClient() as client:
+        household: Household = await client.api(Household.get_household(7777))
+        events: list[TimelineEvent] = await client.api(household.get_timeline())
+
+    curfew_events = [
+        event
+        for event in events
+        if event.event_type is TimelineEventType.CURFEW_LOCK_STATUS
+    ]
+    assert len(curfew_events) == 2
+    for event in curfew_events:
+        assert isinstance(event.data, CurfewLockData)
+        assert isinstance(event.data.mode, CurfewModeFlags)
+
+
+@pytest.mark.parametrize("mode", [0, {"curfew_action": "invalid"}])
+def test_curfew_data_rejects_invalid_modes(mode) -> None:
+    with pytest.raises(ValidationError):
+        TimelineEvent(
+            id=42, type=TimelineEventType.CURFEW_LOCK_STATUS, data={"mode": mode}
         )
 
 

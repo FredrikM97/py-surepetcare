@@ -98,10 +98,19 @@ class DoorLockingData(TimelineData):
     curfew: list[JsonValue] | None = None
 
 
+class CurfewModeFlags(TimelineData):
+    """Flag-style mode reported with curfew lock-status events."""
+
+    entry_down: bool | None = None
+    exit_down: bool | None = None
+    curfew_action: bool | None = None
+    hub_reset: bool | None = None
+
+
 class CurfewLockData(TimelineData):
     """Curfew lock-status observation with API time strings."""
 
-    mode: NamedEnum[FlapLocking] | None = None
+    mode: CurfewModeFlags | None = None
     locked: bool | None = None
     time: str | None = None
     lock: str | None = None
