@@ -1276,14 +1276,14 @@ wheels = [
 
 [[package]]
 name = "syrupy"
-version = "7.0.3"
+version = "8.0.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pytest" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/99/01/37beb5207de6b94d65feadb611b8b52c535d5de3f090e6775c0da5324072/syrupy-7.0.3.tar.gz", hash = "sha256:91f8b02111c3094a9a6a7eb80b6807f35a298f9d3c3d3cbf27d4e2c4c3ff8b1e", size = 123374, upload-time = "2026-11-21T16:07:03.001Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9d/e7/2c934d55d96de39383f67fcec9770ffdf94281aa80c93534cca68ef2a0db/syrupy-8.0.2.tar.gz", hash = "sha256:2dee10fc71fd9976a8c2ec25809482341700f713076180e600986a15832e3d16", size = 151387, upload-time = "2026-12-29T01:21:49.638Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/98/e0/83f27009f6c99a6b61d99c2d311cab080f43917bdad5d0bf974edf754b70/syrupy-7.0.3-py3-none-any.whl", hash = "sha256:020b4688b46887accb7365fdef7983e6a157f1e6984d1e00571d3d40cfebce51", size = 69112, upload-time = "2026-11-21T16:07:01.582Z" },
+    { url = "https://files.pythonhosted.org/packages/0f/12/833f64d970cd3048b3f068cbc342355c48054f40a4dd8785ffca61672ee0/syrupy-8.0.2-py3-none-any.whl", hash = "sha256:8f302b3bec94b0a4c7197b02ad7aefc4c416b94df827d9564ef4dd47dfcd3d86", size = 80090, upload-time = "2026-12-29T01:21:48.423Z" },
 ]
 
 [[package]]
